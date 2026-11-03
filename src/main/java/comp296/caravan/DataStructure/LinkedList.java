@@ -59,6 +59,14 @@ public class LinkedList<T> {
         }
         return found;
     }
+    public boolean removeAll(T target) {
+        find(target);
+        while(found) {
+            remove(target);
+            find(target);
+        }
+        return found;
+    }
     public T get(T target) {
         find(target);
         if(found) {
@@ -72,6 +80,13 @@ public class LinkedList<T> {
     }
     public void resetTail() {
         current = tail;
+    }
+    public T getCurrent() {
+        if(current!=null) {
+            return current.getData();
+        }else{
+            return null;
+        }
     }
     public T getNext() {
         if(numElements==0) {
@@ -110,27 +125,5 @@ public class LinkedList<T> {
         }
         output += "Size: "+size();
         return output;
-    }
-//Test program:
-    public static void main(String[] args) {
-        LinkedList<Integer> list = new LinkedList<Integer>();
-
-        for(int run=0; run<19; run++) {
-            list.add((int)(Math.random()*54)+1);
-        }
-        list.add(42);
-        System.out.println("Initial "+list+"\n");
-
-        int its42 = list.get(42);
-        System.out.println("Here's 42: "+its42+"\n");
-
-        list.remove(42);
-        System.out.println("42 Removed, "+list+"\n");
-
-        list.resetHead();
-        System.out.println("First element: "+list.getNext()+"\n");
-
-        list.resetTail();
-        System.out.println("Last element: "+list.getPrev()+"\n");
     }
 }
