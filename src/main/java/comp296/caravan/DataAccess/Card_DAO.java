@@ -28,7 +28,7 @@ public class Card_DAO implements DataAccessInterface<Card> {
         {
             try(Statement statement = connection.createStatement();) {
                 try(ResultSet resultSet = statement.executeQuery(SQL);) {
-                    result = new Card(card.getDeckID(), resultSet.getInt("PK_card"));
+                    result = new Card(card.getID(),card.getDeckID(), resultSet.getInt("PK_card"));
                     result.setName(resultSet.getString("name"));
                     result.setImage(resultSet.getString("image"));
                     result.setValue(resultSet.getInt("value"));

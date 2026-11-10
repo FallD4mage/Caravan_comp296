@@ -6,6 +6,7 @@ public class Card implements Comparable<Card> {
     private final String ID;
     private final String deckID;
     private final int masterID;
+    private boolean isActive;
     private String name;
     private String image;
     private int value;
@@ -16,11 +17,14 @@ public class Card implements Comparable<Card> {
         ID = UUID.randomUUID().toString().replace("-", "");
         this.deckID = deckID;
         this.masterID = masterID;
+        isActive = false;
+        
     }
     public Card(String ID, String deckID, int masterID){ //Load Constructor.
         this.ID = ID;
         this.deckID = deckID;
         this.masterID = masterID;
+        isActive = false;
     }
     public String getID() {
         return ID;
@@ -30,6 +34,12 @@ public class Card implements Comparable<Card> {
     }
     public int getMasterID() {
         return masterID;
+    }
+    public boolean isActive() {
+        return isActive;
+    }
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
 //Card Accesors and Modifiers.
     public String getName() {

@@ -3,6 +3,6 @@ module comp296.caravan {
     requires javafx.fxml;
     requires java.sql;
 
-    opens comp296.caravan to javafx.fxml;
+    opens comp296.caravan.GraphicObject to javafx.fxml;
     exports comp296.caravan;
 }

@@ -41,9 +41,9 @@ public class LinkedListSorted<T extends Comparable<T>> extends LinkedList<T> {
         }
         numElements++;
     }
-/* Test
+// Test:
     public static void main(String[] args) {
-        LinkedList<Integer> list = new LinkedList<Integer>();
+        LinkedListSorted<Integer> list = new LinkedListSorted<Integer>();
 
         for(int run=0; run<19; run++) {
             list.add((int)(Math.random()*54)+1);
@@ -63,5 +63,5 @@ public class LinkedListSorted<T extends Comparable<T>> extends LinkedList<T> {
         list.resetTail();
         System.out.println("Last element: "+list.getPrev()+"\n");
     }
-*/
+
 }

@@ -92,25 +92,27 @@ public class LinkedList<T> {
         if(numElements==0) {
             return null;
         }
-        T next = current.getData();
+        //T next = current.getData();
         if(current.getNext()==null){
             current = head;
         }else{
             current = current.getNext();
         }
-        return next;
+        //return next;
+        return current.getData();
     }
     public T getPrev() {
         if(numElements==0) {
             return null;
         }
-        T prev = current.getData();
+        //T prev = current.getData();
         if(current.getPrev()==null){
             current = tail;
         }else{
             current = current.getPrev();
         }
-        return prev;
+        //return prev;
+        return current.getData();
     }
     public int size() {
         return numElements;
