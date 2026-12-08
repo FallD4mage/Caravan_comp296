@@ -12,11 +12,9 @@ public class Main extends Application {
     private static Scene scene;
 
     @Override public void start(Stage primaryStage) throws IOException {
-        scene = new Scene(loadFXML("DeckBuilder"));
+        scene = new Scene(loadFXML("Builder"));
         primaryStage.setScene(scene);
         primaryStage.show();
-
-        
     }
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));

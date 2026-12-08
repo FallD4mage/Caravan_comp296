@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+    alignment="CENTER" spacing = "5">
+    <children>
+        <VBox>
+            <Label fx:id="label"/>
+            <HBox>
+                <ImageView fx:id="viewSecondary" fitWidth="50" fitHeight="50" preserveRatio="true"/>
+                <ImageView fx:id="viewTertiary" fitWidth="50" fitHeight="50" preserveRatio="true"/>
+            </HBox>
+        </VBox>
+    </children>
+</VBox>

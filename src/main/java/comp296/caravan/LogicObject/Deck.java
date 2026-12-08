@@ -1,84 +1,65 @@
 package comp296.caravan.LogicObject;
 
+import comp296.caravan.DataStructure.SortedLinkedList;
+
 import java.util.UUID;
-import comp296.caravan.DataStructure.LinkedListSorted;
-import comp296.caravan.DataStructure.LinkedList;
+import java.util.LinkedList;
+import java.util.Collections;
 
 public class Deck {
     private final String ID;
     private final String saveID;
     private final boolean isPlayer;
-    private boolean isActive;
-    private LinkedListSorted<Card> cardsMaster;
-    private int countTotal;
+    private SortedLinkedList<Card> cardsMaster = new SortedLinkedList<Card>();
     private LinkedList<Card> cardsReal;
-    private int countRemain;
 
     public Deck(String saveID, boolean isPlayer) { //Fresh Constructor.
         ID = UUID.randomUUID().toString().replace("-", "");
         this.saveID = saveID;
         this.isPlayer = isPlayer;
-        isActive = true;
-        cardsMaster = new LinkedListSorted<Card>();
-        countTotal = 0;
-        cardsReal = new LinkedList<Card>();
-        countRemain = 0;
     }
     public Deck(String ID, String saveID, boolean isPlayer) { //Load Constructor.
         this.saveID = saveID;
         this.ID = ID;
         this.isPlayer = isPlayer;
-        isActive = true;
-        cardsMaster = new LinkedListSorted<Card>();
-        countTotal = 0;
-        cardsReal = new LinkedList<Card>();
-        countRemain = 0;
     }
-    public String getID() {
-        return ID;
-    }
-    public String getSaveID() {
-        return saveID;
-    }
-    public boolean isPlayer() {
-        return isPlayer;
-    }
-    public boolean isActive() {
-        return isActive;
-    }
-    public void setActive(boolean isActive) {
-        this.isActive = isActive;
-    }
+    public String getID() { return ID; }
+
+    public String getSaveID() { return saveID; }
+
+    public boolean isPlayer() { return isPlayer; }
+
 //Cards Master List:
-    public LinkedListSorted<Card> getCardsMaster() {
-        return cardsMaster;
-    }
+    public int getMasterCount() { return cardsMaster.size(); }
+
+    public SortedLinkedList<Card> getCardsMaster() { return cardsMaster; }
+
     public void addCardMaster(Card card) {
         cardsMaster.add(card);
-        countTotal++;
-    }
-    public int getTotal() {
-        return countTotal;
     }
 //Cards Real List:
-    public LinkedList<Card> getCardsReal() {
-        return cardsReal;
-    }
+    public int getRealCount() { return cardsReal.size(); }
+
+    public LinkedList<Card> getCardsReal() { return cardsReal; }
+
     public void addCardReal(Card card) {
         cardsReal.add(card);
-        countRemain++;
     }
-    public int getRemaining() {
-        return countRemain;
+    public void realize() {
+        cardsReal = new LinkedList<Card>();
+        for(int nav = 0; nav < cardsMaster.size(); nav++) {
+            cardsReal.add(cardsMaster.get(nav));
+        }
     }
 //Deck Logic Methods:
-/*
-    public boolean shuffle() {
-        To be implemented!
+    public void shuffle() {
+        Collections.shuffle(cardsReal);
     }
     public Card draw() {
-        To be implemented!
+        if(!cardsReal.isEmpty()) {
+            return cardsReal.removeFirst();
+        } else {
+            return null;
+        }
     }
-*/
-//Note: When a game ends, the enemy deck should have flag isActive set to false in database.
 }

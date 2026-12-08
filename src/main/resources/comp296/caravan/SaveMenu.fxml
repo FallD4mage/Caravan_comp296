@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="comp296.caravan.GraphicObject.SaveMenu_UI"
+    alignment="CENTER" spacing = "5">
+    <children>
+        <HBox> <!-- Tables -->
+            <TableView fx:id="SaveTable" editable="true">
+                <columns>
+                    <TableColumn fx:id="S_nameCol" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="S_dateCol" text="Date Created" prefWidth="150"/>
+                    <TableColumn fx:id="S_countCol" text="Games Finished" prefWidth="150"/>
+                    <TableColumn fx:id="activeCol" text="Active" prefWidth="150"/>
+
+                    <TableColumn fx:id="selectCol" editable="true" text="Selected" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <TableView fx:id="GameTable" editable="false">
+                <columns>
+                    <TableColumn fx:id="G_numberCol" text="Game Number" prefWidth="150"/>
+                    <TableColumn fx:id="G_dateCol" text="Date Finished" prefWidth="150"/>
+                    <TableColumn fx:id="G_countCol" text="Turn Finished" prefWidth="150"/>
+                    <TableColumn fx:id="outcomeCol" text="Outcome" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </HBox>
+        <HBox> <!-- Buttons -->
+            <Button fx:id="BtnSave" text="Update Active Save" onAction="#handleSave"/>
+            <Button fx:id="BtnDeck" text="View Selected Deck" onAction="#handleDeck"/>
+            <Button fx:id="BtnLoad" text="Load Selected Save" onAction="#handleLoad"/>
+            <CheckBox fx:id="checkResume" text="Resume Active Game?" selected="true" onAction="#handleCheck"/>
+            <Button fx:id = "BtnDelete" text = "Delete Selected Save" onAction = "#handleDelete"/>
+        </HBox>
+    </children>
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10"/>
+    </padding>
+</VBox>

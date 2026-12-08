@@ -1,7 +1,7 @@
 package comp296.caravan.DataAccess;
 
 import comp296.caravan.LogicObject.*;
-import comp296.caravan.DataStructure.LinkedListSorted;
+import comp296.caravan.DataStructure.SortedLinkedList;
 
 import java.sql.DriverManager;
 import java.sql.Connection;
@@ -18,15 +18,13 @@ public class Deck_DAO implements DataAccessInterface<Deck> {
     @Override public void write(Deck deck) {
         try(Connection connection = DriverManager.getConnection(URL);)
         {
-            SQL = "INSERT INTO deck (PK_deck, FK_save, holder, active) VALUES ('"+deck.getID()+"', '"+deck.getSaveID()+"', '"+deck.isPlayer()+"', '"+deck.isActive()+"');";
+            SQL = "INSERT INTO deck (PK_deck, FK_save, holder) VALUES ('"+deck.getID()+"', '"+deck.getSaveID()+"', '"+deck.isPlayer()+"');";
             try(Statement statement = connection.createStatement();) {
                 statement.executeUpdate(SQL);
             }
-            LinkedListSorted<Card> cardsMaster = deck.getCardsMaster();
-            Card card;
-            cardsMaster.resetHead();
-            for(int nav=0; nav<cardsMaster.size(); nav++) {
-                card = cardsMaster.getNext();
+            SortedLinkedList<Card> cardsMaster = deck.getCardsMaster();
+            for(int nav = 0; nav < cardsMaster.size(); nav++) {
+                Card card = cardsMaster.get(nav);
                 SQL = "INSERT INTO cardReal (PK_card, FK_cardMaster, FK_deck, active) VALUES ('"+card.getID()+"', "+card.getMasterID()+", '"+deck.getID()+"', '"+card.isActive()+"');";
                 try(Statement statement = connection.createStatement();) {
                     statement.executeUpdate(SQL);
@@ -46,14 +44,13 @@ public class Deck_DAO implements DataAccessInterface<Deck> {
                     result = new Deck(resultSet.getString("PK_deck"), resultSet.getString("FK_save"), resultSet.getBoolean("holder"));
                 }
             }
-            Card card;
             SQL = "SELECT * FROM cardReal WHERE FK_deck = '"+result.getID()+"';";
             try(Statement statement = connection.createStatement();) {
                 try(ResultSet resultSet = statement.executeQuery(SQL);) {
-                    while(resultSet.next()){
-                        card = new Card(resultSet.getString("PK_cardReal"), resultSet.getInt("FK_cardMaster"));
+                    while(resultSet.next()) {
+                        Card card = new Card(resultSet.getString("PK_cardReal"), resultSet.getInt("FK_cardMaster"));
                         result.addCardMaster(card);
-                        if(resultSet.getBoolean("active")){
+                        if(resultSet.getBoolean("active")) {
                             result.addCardReal(card);
                         }
                     }
@@ -67,10 +64,7 @@ public class Deck_DAO implements DataAccessInterface<Deck> {
     @Override public void update(Deck deck) {
         try(Connection connection = DriverManager.getConnection(URL);)
         {
-            SQL = "UPDATE deck SET active = '"+deck.isActive()+"' WHERE PK_deck = '"+deck.getID()+"';";
-            try(Statement statement = connection.createStatement();) {
-                statement.executeUpdate(SQL);
-            }
+            //!
         } catch(SQLException e) {
             e.printStackTrace();
         }

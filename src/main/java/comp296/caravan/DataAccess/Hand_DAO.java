@@ -1,7 +1,7 @@
 package comp296.caravan.DataAccess;
 
 import comp296.caravan.LogicObject.*;
-import comp296.caravan.DataStructure.LinkedListSorted;
+import comp296.caravan.DataStructure.SortedLinkedList;
 
 import java.sql.DriverManager;
 import java.sql.Connection;
@@ -22,10 +22,9 @@ public class Hand_DAO implements DataAccessInterface<Hand> {
             try(Statement statement = connection.createStatement()) {
                 statement.executeUpdate(SQL);
             }
-            LinkedListSorted<Card> cards = hand.getCards();
-            Card card;
+            SortedLinkedList<Card> cards = hand.getCards();
             for(int nav=0; nav<cards.size(); nav++) {
-                card = cards.getNext();
+                Card card = cards.get(nav);
                 SQL = "UPDATE cardReal SET (FK_hand, active) VALUES ('"+hand.getID()+"', 'true') WHERE PK_card = '"+card.getID()+"'";
                 try(Statement statement = connection.createStatement()) {
                     statement.executeUpdate(SQL);
@@ -45,12 +44,11 @@ public class Hand_DAO implements DataAccessInterface<Hand> {
                     result = new Hand(resultSet.getString("PK_hand"), resultSet.getString("FK_game"), resultSet.getBoolean("holder"));
                 }
             }
-            Card card;
             SQL = "SELECT * FROM cardReal WHERE FK_hand = '"+hand.getID()+"'";
             try(Statement statement = connection.createStatement();) {
                 try(ResultSet resultSet = statement.executeQuery(SQL);) {
                     while(resultSet.next()) {
-                        card = new Card(resultSet.getString("PK_card"), resultSet.getString("FK_hand"), resultSet.getInt("FK_cardMaster"));                     
+                        Card card = new Card(resultSet.getString("PK_card"), resultSet.getString("FK_hand"), resultSet.getInt("FK_cardMaster"));                     
                         hand.addCard(card);
                     }
                 }
@@ -74,10 +72,9 @@ public class Hand_DAO implements DataAccessInterface<Hand> {
                     }
                 }
             }
-            LinkedListSorted<Card> cards = hand.getCards();
-            Card card;
+            SortedLinkedList<Card> cards = hand.getCards();
             for(int nav=0; nav<cards.size(); nav++) {
-                card = cards.getNext();
+                Card card = cards.get(nav);
                 SQL = "UPDATE cardReal SET (FK_hand, active) VALUES ('"+hand.getID()+"', 'true') WHERE PK_card = '"+card.getID()+"'";
                 try(Statement statement = connection.createStatement();) {
                     statement.executeUpdate(SQL);

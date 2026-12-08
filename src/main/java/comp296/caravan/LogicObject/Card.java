@@ -11,14 +11,13 @@ public class Card implements Comparable<Card> {
     private String image;
     private int value;
     private int suit;
-    private Card attached;
+    private int house;
 
     public Card(String deckID, int masterID){ //Fresh Constructor.
         ID = UUID.randomUUID().toString().replace("-", "");
         this.deckID = deckID;
         this.masterID = masterID;
         isActive = false;
-        
     }
     public Card(String ID, String deckID, int masterID){ //Load Constructor.
         this.ID = ID;
@@ -26,69 +25,69 @@ public class Card implements Comparable<Card> {
         this.masterID = masterID;
         isActive = false;
     }
-    public String getID() {
-        return ID;
-    }
-    public String getDeckID() {
-        return deckID;
-    }
-    public int getMasterID() {
-        return masterID;
-    }
-    public boolean isActive() {
-        return isActive;
-    }
+    public String getID() { return ID; }
+
+    public String getDeckID() { return deckID; }
+
+    public int getMasterID() { return masterID; }
+
+    public boolean isActive() { return isActive; }
+
     public void setActive(boolean isActive) {
         this.isActive = isActive;
     }
-//Card Accesors and Modifiers.
-    public String getName() {
-        return name;
-    }
+//Accessors:
+    public String getName() { return name; }
+
+    public String getImage() { return image; }
+
+    public int getValue() { return value; }
+
+    public int getSuit() { return suit; }
+
+    public int getHouse() { return house; }
+
+//Modifiers:
     public void setName(String name) {
         this.name = name;
-    }
-    public String getImage() {
-        return image;
     }
     public void setImage(String image) {
         this.image = image;
     }
-    public int getValue() {
-        return value;
-    }
     public void setValue(int value) {
         this.value = value;
-    }
-    public int getSuit() {
-        return suit;
     }
     public void setSuit(int suit) {
         this.suit = suit;
     }
-    public Card getAttached() {
-        return attached;
+    public void setHouse(int house) {
+        this.house = house;
     }
-    public void setAttached(Card attached) {
-        this.attached = attached;
-    }
-//Card Logic Methods.
+//Logic Methods.
     public int compareTo(Card other) {
         if(this.value < other.value) {
             return -1;
-        }else if(this.value > other.value) {
+        } else if(this.value > other.value) {
             return 1;
-        }else{
+        } else {
             if(this.suit < other.suit) {
                 return -1;
-            }else if(this.suit > other.suit) {
+            } else if(this.suit > other.suit) {
                 return 1;
-            }else{
+            } else {
                 return 0;
             }
         }
     }
-    public String toString() {
-        return ""+this.name+", "+this.value+", "+this.suit;
-    }
+    public boolean isCourt() { return (this.value < 1 || this.value > 10); }
+
+    public boolean isJack() { return (this.value == 11); }
+
+    public boolean isQueen() { return (this.value == 12); }
+
+    public boolean isKing() { return (this.value == 13); }
+
+    public boolean isJoker() { return (this.value == 0); }
+
+    public String toString() { return ""+this.name+", "+this.value+", "+this.suit; } // For Debugging.
 }

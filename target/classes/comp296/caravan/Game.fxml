@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="comp296.caravan.GraphicObject.Game_UI"
+    alignment="CENTER" spacing = "5">
+    <fx:define>
+        <ToggleGroup fx:id="trackGroup"/>
+    </fx:define>
+    <children>
+        <VBox> <!-- Track Area -->
+            <HBox> <!-- North Tracks -->
+                <VBox>
+                    <fx:include fx:id="NL" source="Track.fxml"/>
+                    <Label fx:id="NLLabel" text="0"/>
+                    <RadioButton fx:id="NLSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+                <VBox>
+                    <fx:include fx:id="NM" source="Track.fxml"/>
+                    <Label fx:id="NMLabel" text="0"/>
+                    <RadioButton fx:id="NMSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+                <VBox>
+                    <fx:include fx:id="NR" source="Track.fxml"/>
+                    <Label fx:id="NRLabel" text="0"/>
+                    <RadioButton fx:id="NRSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+            </HBox>
+            <HBox> <!-- Track Labels -->
+                <Label text="Legion"/>
+                <Label text="Mojave"/>
+                <Label text="Rangers"/>
+            </HBox>
+            <HBox> <!-- South Tracks -->
+                <VBox>
+                    <fx:include fx:id="SL" source="Track.fxml"/>
+                    <Label fx:id="SLLabel" text="0"/>
+                    <RadioButton fx:id="SLSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+                <VBox>
+                    <fx:include fx:id="SM" source="Track.fxml"/>
+                    <Label fx:id="SMLabel" text="0"/>
+                    <RadioButton fx:id="SMSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+                <VBox>
+                    <fx:include fx:id="SR" source="Track.fxml"/>
+                    <Label fx:id="SRLabel" text="0"/>
+                    <RadioButton fx:id="SRSelect" toggleGroup="$trackGroup"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        <VBox> <!-- Control Area -->
+            <HBox> <!-- Enemy Hand -->
+                <ImageView fx:id="TH1" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                <ImageView fx:id="TH2" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                <ImageView fx:id="TH3" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                <ImageView fx:id="TH4" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                <ImageView fx:id="TH5" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+            </HBox>
+            <HBox> <!-- Central Controls -->
+                <VBox>
+                    <ImageView fx:id="EnemyTopDeck"/>
+                    <Label fx:id="EnemyDeckLabel" text="#"/>
+                </VBox>
+                <VBox>
+                    <ImageView fx:id="PlayerTopDeck"/>
+                    <Label fx:id="PlayerDeckLabel" text="#"/>
+                </VBox>
+                <ImageView fx:id="CentralImage"/>
+                <VBox>
+                    <Button fx:id = "BtnSave" text = "Save Menu" onAction = "#handleSave"/>
+                    <Button fx:id = "BtnTutor" text = "View Tutorial" onAction = "#handleTutor"/>
+                </VBox>
+            </HBox> 
+            <HBox> <!-- Player Hand -->
+                <VBox>
+                    <HBox>
+                        <ImageView fx:id="BH1" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                        <ImageView fx:id="BH2" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                        <ImageView fx:id="BH3" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                        <ImageView fx:id="BH4" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                    </HBox>
+                    <HBox>
+                        <Button fx:id="BtnDiscard" text="Discard" onAction="#handleDiscard"/>
+                        <Button fx:id="BtnPlace" text="Place" onAction="#handlePlace"/>
+                        <Button fx:id="BtnLeft" text="Left" onAction="#handleLeft"/>
+                        <Button fx:id="BtnRight" text="Right" onAction="#handleRight"/>
+                    </HBox>
+                </VBox>
+                <VBox>
+                    <ImageView fx:id="BH5" fitWidth="183" fitHeight="256" preserveRatio="true"/>
+                    <Label fx:id="FocusEffect" text="Effect:"/>
+                </VBox>
+            </HBox>
+            <HBox> <!-- Confirmation Box -->
+
+            </HBox>
+        </VBox>
+    </children>
+</HBox>
